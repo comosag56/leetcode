@@ -16,11 +16,6 @@ public:
             rev = rev*10+digit;
         }
 
-        if (rev==temp) {
-            return true;
+        return rev==temp;
         }
-        else{
-            return false;
-        }
-    }
 };
