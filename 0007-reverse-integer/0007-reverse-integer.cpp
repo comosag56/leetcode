@@ -4,9 +4,6 @@ public:
 
         int digit,rev=0;
 
-        //cin>>x;
-        digit =1;
-
         for(int i=0;x!=0;i++){
             digit = x%10;
             x =x/10;
