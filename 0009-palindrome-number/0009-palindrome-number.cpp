@@ -5,7 +5,7 @@ public:
         temp=x;
         if (x<0)
             return false;
-        for(int i=0;x!=0;i++){
+        while(x>0){
             digit = x%10;
             x =x/10;
 
