@@ -1,17 +1,17 @@
 class Solution {
 public:
     int singleNumber(vector<int>& nums) {
-        for(int i=0;i<nums.size();i++){
-            int occ=0;
-            for(int j =0; j<nums.size(); j++) {
-                if (nums[i]==nums[j]){
-                    occ++;
-                }
-            }
-            if (occ==1){
-                return nums[i];
+        for(int i = 0; i < nums.size(); i++){
+            int x = nums[i];
+            nums.erase(nums.begin() + i);
+            auto it = find(nums.begin() , nums.end() , x);
+            if(it== nums.end())
+                return x;
+            else{
+                nums.erase(it);
+                i--;
             }
         }
-        return 0;
+        return -1;
     }
 };
