@@ -1,17 +1,15 @@
 class Solution {
 public:
     int singleNumber(vector<int>& nums) {
-        for(int i = 0; i < nums.size(); i++){
-            int x = nums[i];
-            nums.erase(nums.begin() + i);
-            auto it = find(nums.begin() , nums.end() , x);
-            if(it== nums.end())
-                return x;
-            else{
-                nums.erase(it);
-                i--;
-            }
+        unordered_set<int> s;
+
+        for(int x : nums) {
+            if(s.find(x) != s.end())
+                s.erase(x);
+            else
+                s.insert(x);
         }
-        return -1;
+
+        return *s.begin();
     }
 };
